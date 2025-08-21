@@ -1,0 +1,27 @@
+<div id="preloader">
+  <div class="text-center" id="status"></div>
+</div>
+
+<!--EXPLORE Shooping-->
+<section class="com-padd com-padd-redu-top homestates" *ngIf="categoryData?.categories.length > 0">
+  <div class="container">
+    <div class="row">
+      <div class="com-title">
+      </div>
+      <h2 class="com-title" style="padding-top: 63px;">Explore Deals</h2>
+      <div class="col-md-3" *ngFor="let stateSer of categoryData?.categories">
+        <a routerLink="/sales/{{stateSer?.slug}}">
+          <div class="list-mig-like-com">
+            <div class="list-mig-lc-img">
+              <img *ngIf="!stateSer.image" src="{{ imgPath }}/uploads/affiliate/shopping.jpg" alt="{{ stateSer?.title }}" />
+              <img *ngIf="stateSer.image" src="{{ categoryData.image_path }}/{{stateSer.image}}" alt="{{ stateSer?.title }}" />
+            </div>
+            <div class="list-mig-lc-con list-mig-lc-con2">
+              <h5>{{ stateSer?.title }}</h5>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

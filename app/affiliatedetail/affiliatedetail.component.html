@@ -1,0 +1,131 @@
+<div id="preloader">
+  <div class="text-center" id="status"></div>
+</div>
+
+<section class="nofoundlisting" *ngIf="nofoundlisting">
+  <div class="container text-center">
+    <h3>Unfortunately the page you are looking for has been moved or deleted</h3>
+    <div class=" mt-2 mb-2">
+      <app-unit1></app-unit1>
+    </div>
+  </div>
+</section>
+
+<div class="listing wrapper product_details" *ngIf="this.asinDataAPI?.asin_data?.original?.data?.product">
+  <!--LISTING DETAILS-->
+  
+  <section>
+    <div class="container">
+      <ul class="breadcrumb" style="margin-top: 110px;">
+        <li>&nbsp;<a routerLink="/">Home</a></li>
+        <li><a routerLink="/categories/sales">Sales</a></li>
+        <li><a routerLink="/sales/{{this.affiliateData?.affiliate?.category_slug}}">Category</a></li>
+        <li><a routerLink="/sales/{{this.affiliateData?.affiliate?.category_slug}}">{{this.affiliateData?.affiliate?.category_name}}</a></li>
+        <li><a routerLink="#" style="color: black;">{{ this.asinDataAPI?.asin_data?.original?.data?.product?.title }}</a></li>
+      </ul>
+      <div class = "card-wrapper">
+        <div class = "card">
+          <!-- card left -->
+          <div class = "product-imgs">
+            <div class = "img-display">
+              <div class = "img-showcase">
+                <img src = "{{this.asinDataAPI?.asin_data?.original?.data?.product?.main_image?.link}}" alt = "shoe image">
+              </div>
+            </div>
+          </div>
+          <!-- card right -->
+          <div class = "product-content">
+            <h2 class = "product-title" innerHtml="{{ this.asinDataAPI?.asin_data?.original?.data?.product?.title }}">nike shoes</h2>
+            
+            <div class = "product-price">
+              <p class = "new-price">Price: <span>{{ this.asinDataAPI?.asin_data?.original?.data?.product?.buybox_winner
+?.price?.value | currency  }}</span></p>
+            </div>
+      
+            <div class = "product-detail">
+              <h2>about this item: </h2>
+              <p innerHtml="{{this.asinDataAPI?.asin_data?.original?.data?.product?.description}}"></p>
+            </div>
+      
+            <div class = "purchase-info">
+              <button (click)="redirecttobuyurl(affiliateData?.affiliate?.url)" type = "button" class = "btn">
+                Buy at {{ affiliateData?.affiliate?.merchant_name }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+</div>
+
+<div class="listing wrapper product_details" *ngIf="!this.asinDataAPI?.asin_data?.original?.data?.product">
+  <!--LISTING DETAILS-->
+  
+  <section>
+    <div class="container">
+      <ul class="breadcrumb" style="margin-top: 110px;">
+        <li>&nbsp;<a routerLink="/">Home</a></li>
+        <li><a routerLink="/categories/sales">Sales</a></li>
+        <li><a routerLink="/sales/{{this.affiliateData?.affiliate?.category_slug}}">Category</a></li>
+        <li><a routerLink="/sales/{{this.affiliateData?.affiliate?.category_slug}}">{{this.affiliateData?.affiliate?.category_name}}</a></li>
+        <li style="color: black;">{{ affiliateData?.affiliate?.title }}</li>
+      </ul>
+      <div class = "card-wrapper">
+        <div class = "card">
+          <!-- card left -->
+          <div class = "product-imgs">
+            <div class = "img-display">
+              <div class = "img-showcase">
+                <img src = "{{affiliateImgPath}}{{affiliateData?.affiliate?.image || 'uploads/noimage150x150.jpg' }}" alt = "shoe image">
+              </div>
+            </div>
+          </div>
+          <!-- card right -->
+          <div class = "product-content">
+            <h2 class = "product-title" innerHtml="{{ affiliateData?.affiliate?.title }}">nike shoes</h2>
+            
+            <div class = "product-price">
+              <p class = "new-price">Price: <span>{{ affiliateData?.affiliate?.price | currency  }}</span></p>
+            </div>
+      
+            <div class = "product-detail">
+              <h2>about this item: </h2>
+              <p innerHtml="{{ affiliateData?.affiliate?.content }}"></p>
+            </div>
+      
+            <div class = "purchase-info">
+              <button (click)="redirecttobuyurl(affiliateData?.affiliate?.url)" type = "button" class = "btn">
+                Buy at {{ affiliateData?.affiliate?.merchant_name }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+</div>
+
+<script>
+  const imgs = document.querySelectorAll('.img-select a');
+const imgBtns = [...imgs];
+let imgId = 1;
+
+imgBtns.forEach((imgItem) => {
+    imgItem.addEventListener('click', (event) => {
+        event.preventDefault();
+        imgId = imgItem.dataset.id;
+        slideImage();
+    });
+});
+
+function slideImage(){
+    const displayWidth = document.querySelector('.img-showcase img:first-child').clientWidth;
+
+    document.querySelector('.img-showcase').style.transform = `translateX(${- (imgId - 1) * displayWidth}px)`;
+}
+
+window.addEventListener('resize', slideImage);
+</script>

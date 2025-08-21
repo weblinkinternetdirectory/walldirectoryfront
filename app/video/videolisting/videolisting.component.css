@@ -1,0 +1,40 @@
+.resent-grid-img {
+    background-color: #f1f1f1;
+    padding: 10px;
+}
+
+.recommended-grid-info {
+    box-shadow: none !important;
+    border: 1px solid #f1f1f1;
+    padding: 15px;
+}
+
+.recommended-grid-info p.author {
+    margin-top: 0 !important;
+}
+
+.resent-grid-info p.author span.author {
+    background-position: left center;
+    color: #01a0d8;
+}
+
+.recommended-grid-info h5 {
+    min-height: inherit;
+    margin: 0 0 10px;
+}
+
+.wall_channel_list li a img {
+    width: 100%;
+}
+
+ul.video_list_cate li a:hover {
+    color: #01a0d8;
+}
+
+ul.video_list_cate {
+    background: #262e3e;
+}
+
+ul.video_list_cate li a {
+    color: #fff;
+}

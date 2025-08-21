@@ -1,0 +1,268 @@
+.video-wrapper{
+    background-color: #f6f6f6;
+}
+.video-frame{
+    border:1px solid#dbdfe4;
+    height:480px;
+    margin-bottom: 30px;
+}
+.single-video-wrap iframe{
+    width: 100%;
+    height:100%;
+    border:5px solid #fff;
+}
+.single-video-wrap h1{
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+.video_auth img{
+    width:42px;
+    height:42px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+}
+.single-video_author{
+    margin-bottom: 30px;
+}
+.single-video_author  .video_auth,.author_content{
+    display: inline-block;
+    vertical-align: middle;
+}
+.author_content{
+    margin-left: 15px;
+}
+.author_content .listing_dcates{
+    margin-top: 5px;
+}
+.single-video_author {
+    background: #fff;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    border: 1px solid #dbdfe4;
+}
+.single-video_author .row{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center; 
+}
+ul.video_static{
+    text-align: right;
+    margin: 0;
+}
+ul.video_static li {
+    border: 1px solid #dbdfe4;
+    margin: 5px;
+    max-width: 25%;
+    width: 100%;
+    text-align: left;
+    display: inline-block;
+}
+ul.video_static li .fa {
+    width: 50px;
+    text-align: center;
+    height: 40px;
+    display: inline-block;
+    line-height: 40px;
+    font-size: 18px;
+    background: #141f31;
+    margin-right: 10px;
+    color: #fff;
+}
+
+.heading-wrap {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.heading-wrap h3{
+    color: #1c1b1b;
+    font-size: 22px;
+    line-height: 20px;
+    padding-bottom: 10px;
+    position: relative;
+}
+.heading-wrap  h3:before {
+    content: '';
+    width: 100%;
+    height: 1px;
+    background: #dbdfe4;
+    position: absolute;
+    display: inline-block;
+    bottom: 0;
+}
+.heading-wrap h3 a{
+    float:right;
+}
+
+.resent-grid-img {
+    background-color: #f1f1f1;
+    padding: 10px;
+}
+
+.recommended-grid-info {
+    box-shadow: none !important;
+    border: 1px solid #f1f1f1;
+    padding: 15px;
+}
+
+.recommended-grid-info p.author {
+    margin-top: 0 !important;
+}
+
+.resent-grid-info p.author span.author {
+    background-position: left center;
+    color: #01a0d8;
+}
+
+.recommended-grid-info h5 {
+    min-height: inherit;
+    margin: 0 0 10px;
+}
+
+.wall_channel_list li a img {
+    width: 100%;
+}
+
+ul.video_list_cate li a:hover {
+    color: #01a0d8;
+}
+
+ul.video_list_cate {
+    background: #262e3e;
+}
+
+ul.video_list_cate li a {
+    color: #fff;
+}
+
+.row-flex {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -10px;
+    margin-right: -10px;
+    margin-top: 70px;
+  }
+  
+  .col-med-3 {
+    width: 25%;
+    padding: 0 10px;
+  }
+  
+  .prd-img img {
+    display: block;
+    width: 100%;
+  }
+  
+  .prd-content h2 a {
+    line-height: 16px;
+    color: #0F1111;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-height: 22px;
+  }
+  
+  .d-flex {
+    display: flex;
+  }
+  
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  
+  .align-itmes-center {
+    align-items: center;
+  }
+  
+  .pr-rating {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 4px 0 0px;
+    padding: 0;
+    line-height: normal;
+  }
+  
+  .pr-rating li {
+    line-height: normal;
+    color: #ffa41b;
+    font-size: 14px;
+    margin: 0 2px 0 0;
+  }
+  
+  .prd-content {
+    padding: 10px;
+  }
+  
+  .prd-bx {
+    border: 1px solid #f1f1f1;
+  }
+  
+  .justify-between {
+    justify-content: space-between;
+  }
+  
+  .prd-btnd {margin-top: 10px;}
+  
+  .prd-price {
+    font-size: 24px;
+    color: #000;
+  }
+  
+  span.dollor {
+    font-size: 16px;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  
+  .add_to_cart {
+    background-color: #f44336;
+    color: #fff;
+    padding: 8px 25px;
+    font-size: 12px;
+    border-radius: 50px;
+    border: 1px solid #f44336;
+  }
+  
+  .add_to_cart:hover {
+    background-color: #fff;
+    color: #f44336;
+  }
+  
+  .rv-view {
+    margin-top: 10px;
+  }
+  
+  .prd-img {
+    padding: 10px;
+    border-bottom: 1px solid #f1f1f1;
+  }
+  
+  .prd-img img{
+    height: 200px;
+    object-fit: contain;
+  }
+  
+  .prd-content h2 {
+    min-height: 90px;
+  }
+  
+  @media only screen and (max-width:991px){
+  .col-med-3 {
+    width: 50%;
+  }
+  .prod-section .col-med-3 {
+    margin: 10px 0;
+  }
+  }
+  @media only screen and (max-width:480px){
+  .col-med-3 {
+    width: 100%;
+  }
+  }
+  
+  .viewmore{
+    float: right;
+    margin-top: 19px;
+  }

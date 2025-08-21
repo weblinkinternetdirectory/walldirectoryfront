@@ -1,0 +1,59 @@
+.most_viewed_wrap {
+  padding: 15px;
+  background: #ffffff;
+  padding-bottom: 15px;
+}
+.most_viewed_wrap li {
+  padding-bottom: 5px;
+  margin-bottom: 5px;
+}
+.most_viewed li img {
+  float: left;
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+}
+.tz-most_viewed ul li a h5 {
+  color: #333;
+  font-size: 15px;
+  margin-top: 0px;
+  text-overflow: ellipsis;
+  white-space: pre;
+  overflow: hidden;
+  text-transform: capitalize;
+  margin-bottom: 0px;
+}
+.most_viewed ul li a p {
+  /*padding-left: 40px;*/
+  margin-bottom: 0px;
+  color: #969595;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+
+/* for breadcrumpbs */
+ ul.breadcrumb {
+  display: inline-block;
+  border-radius: 0;
+  background-color: #ededed;
+  width: 75%;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+ ul.breadcrumb li a {
+  color: #f3672f;
+  font-size: 13px;
+}
+
+.breadcrumb>li+li:before {
+  font-size: 10px;
+}
+
+ ul.breadcrumb li {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+

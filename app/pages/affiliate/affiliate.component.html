@@ -1,0 +1,208 @@
+<div id="preloader">
+  <div class="text-center" id="status"></div>
+</div>
+
+<!--LISTING banner-->
+<section class="inn-page-bg package-banner">
+  <div class="container">
+    <div class="row">
+      <div class="inn-pag-ban">
+        <h1>More Deals Search : {{keywords}} {{cate!=''&&keywords!='' ? ','+cate : cate }} </h1>
+        <br>
+      </div>
+    </div>
+  </div>
+</section>
+<!--END LISTING banner-->
+
+
+
+
+<section class="dir-alp-1 dir-pa-sp-top" id="searchresult_li">
+  <div class="container">
+
+    <div class="mb-2">
+      <app-unit4></app-unit4>
+    </div>
+
+    <div class="row">
+      <div class="dir-alp-con dir-alp-con-1">
+            
+        <!--Sidebar Filter-->
+        <div class="col-md-3 dir-alp-con-left filter_sidebar">
+          <!--==========Sub Category Filter============-->
+          <div class="dir-alp-l3 dir-alp-l-com">
+            <div class="sheading">
+              <h4>Category Filter </h4>
+              <a href="javascript:void(0)" class="reset" (click)="resetcate();" *ngIf="catechk">clear</a>
+            </div>
+            <div class="dir-alp-l-com1 dir-alp-p3 sub_cate_list">
+              <ul style="overflow: auto;max-height: 711px;">
+                <li *ngFor="let subcate of categoryData?.categories; let i=index">
+                  <input [checked]="category_id==subcate.slug" class="with-gap filter_cate" name="subcate" type="radio" id="cate-{{subcate?.id}}"
+                    value="{{subcate?.id}}" (click)="onCategoryChange(subcate.slug)" />
+                  <label for="cate-{{subcate?.id}}"
+                    innerHtml="{{subcate?.title}}"></label>
+                </li>
+              </ul>
+
+            </div>
+          </div>        
+        </div>
+
+        <ul class="breadcrumb">
+          <li>&nbsp;<a routerLink="/">Home</a></li>
+          <li><a routerLink="/categories/sales">Sales</a></li>
+          <li><a routerLink="/sales/{{this.affiliateData?.category?.slug}}">Category</a></li>
+          <li>{{this.affiliateData?.category?.title}}</li>
+        </ul>
+
+        <!--Listings-->
+        <div class="col-md-9 dir-alp-con-right">
+           <!-- Button trigger modal -->
+
+          <div class="dir-alp-con-right-1">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="no_results">
+                  <label>Number of results found <em>{{affiliateData?.affiliates?.length}}</em>.</label>
+                </div>
+              </div>
+
+              <div class="col-md-12 mt-5 alert alert-warning" *ngIf="affiliateData?.affiliates?.length==0">
+                <h4 class="mt-5">No Results Found in search</h4>
+              </div>
+              
+              <div class="listings-cate" *ngFor="let list of affiliateData?.affiliates | paginate
+                      : {
+                          itemsPerPage: config.itemsPerPage,
+                          currentPage: p,
+                          totalItems: affiliateData?.total
+                        }; let i = index;" [attr.data-list-id]="list?.id"
+                [attr.data-created]="list?.created_at | date:'MM-dd-yyyy'">
+                <!--LISTINGS-->
+                <div class="home-list-pop list-spac list-spac-1">
+                  <!--LISTINGS IMAGE-->
+                  <div class="col-md-3">
+                    <a routerLink="/sales/{{this.affiliateData?.category?.slug}}/{{list?.slug}}"><img src="{{affiliateImgPath}}{{list?.image || '/uploads/noimage150x150.jpg' }}"
+                      alt="{{list?.listinglogo?.alt_text || list?.title}}"
+                      title="{{list?.listinglogo?.title || list?.title}}" /></a>
+                  </div>
+                  <!--LISTINGS: CONTENT-->
+                  <div class="col-md-9 home-list-pop-desc inn-list-pop-desc">
+                    <a routerLink="/sales/{{this.affiliateData?.category?.slug}}/{{list?.slug}}">
+                      <h3 innerHtml="{{list?.title}}"></h3><i class="material-icons dp48 verfied"
+                        title="Verified Business" *ngIf="list?.is_verified">done</i>
+                    </a>
+                  
+                    <p class="cate_list_desc" [innerHTML]="truncateHTML(list?.content)+' '"> </p>
+                  </div>
+                </div>
+                <div class="col-md-12" *ngIf="(i+1)%3===0">
+                  <div class="gads">
+                    <app-unit4></app-unit4>
+                  </div>
+                </div>
+              </div>
+              <!--LISTINGS END-->
+            </div>
+            <!--row-->
+
+            <div class="gads">
+              <!-- WD Search Page Middle -->
+              <app-unit4></app-unit4>
+            </div>
+
+            <div class="row" *ngIf="lscounts>0">
+              <!---pagination start-->
+              <pagination-controls class="category-pagination" (pageChange)="pageChange($event)"></pagination-controls>
+            </div>
+            <!---pagination close-->
+
+
+          </div>
+        </div>
+        <!---Clost listing-->
+
+
+      </div>
+      <!---wrapper-->
+    </div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div class="modal fade" id="enquiy_popup" tabindex="-1" role="dialog" aria-labelledby="enquiy_form">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+            aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title" id="enquiy_form">Enquiry</h4>
+      </div>
+      <div class="modal-body">
+        <div class="row hom-cre-acc-right">
+          <form id="enq_frm" name="enq_frm" [formGroup]="listingEnq">
+            <div class="row">
+              <div class="input-field col s6">
+                <input id="enq_fname" type="text" class="" formControlName="enq_fname">
+                <label for="enq_fname">First Name</label>
+                <span *ngIf="!listingEnq.get('enq_fname').valid && listingEnq.get('enq_fname').touched"
+                  class="help-block">Enter First Name</span>
+              </div>
+
+              <div class="input-field col s6">
+                <input name="enq_lname" id="enq_lname" type="text" class="" formControlName="enq_lname">
+                <label for="enq_lname">Last Name</label>
+                <span *ngIf="!listingEnq.get('enq_lname').valid && listingEnq.get('enq_lname').touched"
+                  class="help-block">Enter Last Name</span>
+              </div>
+            </div>
+            <div class="row">
+              <div class="input-field col s6">
+                <input name="enq_email" id="enq_email" type="text" class="validate" formControlName="enq_email">
+                <label for="enq_email">Email</label>
+                <span *ngIf="!listingEnq.get('enq_email').valid  && listingEnq.get('enq_email').touched"
+                  class="help-block">Enter Valid Email</span>
+              </div>
+              <div class="input-field col s6">
+                <input name="enq_phone" id="enq_phone" type="text" class="validate" formControlName="enq_phone">
+                <label for="enq_phone">Contact No.</label>
+                <span *ngIf="listingEnq.get('enq_phone').value==''  && listingEnq.get('enq_phone').touched"
+                  class="help-block">Enter Contact No.</span>
+                <span
+                  *ngIf="listingEnq.get('enq_phone').value!=''  &&  listingEnq.controls['enq_phone'].hasError('pattern')"
+                  class="help-block">Enter 10 digits no.</span>
+              </div>
+            </div>
+            <div class="row">
+              <div class="input-field col s12">
+                <textarea name="enq_cont" id="enq_cont" class="validate" formControlName="enq_cont"></textarea>
+                <label for="enq_cont">Enquiry</label>
+                <span *ngIf="listingEnq.get('enq_cont').value=='' && listingEnq.get('enq_cont').touched"
+                  class="help-block">Enter Enquiry Message.</span>
+                <!-- <span *ngIf="!listingEnq.get('enq_cont').valid && listingEnq.controls['enq_cont'].hasError('minlength') && listingEnq.get('enq_cont').touched" class="help-block">Enter min 50chars.</span> -->
+              </div>
+            </div>
+            <div class="row">
+              <div class="input-field col s12 text-center">
+                <input type="hidden" name="listid" formControlName="listingid" />
+                <button type="text" class="btn-small waves-effect waves-light btn" (click)="onSubmitEnq()"> Send
+                  <i class="fa fa-spinner fa-spin" *ngIf="enqloader"></i> </button>
+              </div>
+
+              <div class="input-field col s12 text-center" *ngIf="enqsucc">
+                <div class="alert alert-success">Thank you. Your Enquiry has been sent to the Business owner. The
+                  Business owner will reach you soon.</div>
+              </div>
+
+              <div class="input-field col s12 text-center" *ngIf="enqerr">
+                <div class="alert alert-danger">Enquiry not send. Try again later!.</div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
